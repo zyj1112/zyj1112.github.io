@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The largest square covered by six unit squares | Yajie Zhao</title>
+  <meta name="description" content="How allowing a math agent to use computer-assisted proofs helped us settle a square covering problem.">
+  <style>
+    :root {
+      --text: #222222;
+      --muted: #666666;
+      --line: #dddddd;
+      --link: #1f5f9f;
+      --link-hover: #0f3f70;
+      --bg: #ffffff;
+      --panel: #f7f9fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 34px 24px 72px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(31, 95, 159, 0.28);
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      border-bottom-color: var(--link-hover);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 30px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+    }
+
+    nav a {
+      border-bottom: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--link);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .byline {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+    }
+
+    .summary {
+      margin: 30px 0 34px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--link);
+      background: var(--panel);
+    }
+
+    .summary p {
+      margin: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 23px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    figure {
+      margin: 24px auto 30px;
+      text-align: center;
+    }
+
+    figure svg {
+      display: block;
+      max-width: 100%;
+      width: 320px;
+      margin: 0 auto 12px;
+    }
+
+    figcaption {
+      max-width: 560px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    section + section, footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer {
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 26px 18px 56px;
+      }
+
+      h1 {
+        font-size: 31px;
+      }
+
+      .summary {
+        padding: 15px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav aria-label="Note navigation">
+      <a href="../">← Home</a>
+      <a href="../blog/">Blog</a>
+      <a href="../#ai4math">AI4Math</a>
+    </nav>
+
+    <header>
+      <p class="eyebrow">AI4Math Note</p>
+      <h1>The largest square covered by six unit squares</h1>
+      <p class="byline">Yajie Zhao · December 2026 · Joint work with Chao Xu</p>
+    </header>
+
+    <main>
+      <div class="summary">
+        <p>
+          When we first gave our math agent this problem, it couldn't solve it.
+          Our harness, the software that sets the rules for the agent, required
+          a proof without computer assistance. Once we allowed computer-assisted
+          proofs, the agent found a solution. This example changed how we think
+          about the tools a math agent should be able to use.
+        </p>
+      </div>
+
+      <section>
+        <h2>How much can two extra squares cover?</h2>
+        <p>
+          Four unit squares tile a 2 × 2 square. Suppose we want to cover a square
+          just a little larger. We can slide the pieces around, let them overlap,
+          and even let them stick out over the edges. How many do we need?
+        </p>
+        <p>
+          If the pieces stay parallel to the target, we need nine. Mark the four
+          corners, the four side midpoints, and the center. Any two marks are
+          more than one unit apart horizontally or vertically, so each piece can
+          cover at most one mark. A 3 × 3 grid of pieces does the job.
+        </p>
+        <p>
+          Now let the pieces rotate. Trevor Green showed that seven suffice.
+          The open question was whether six could do it.
+        </p>
+        <figure>
+          <svg viewBox="-20 -70 312 312" role="img" aria-labelledby="cover-title cover-desc">
+            <title id="cover-title">Green’s seven-square cover</title>
+            <desc id="cover-desc">Four unit squares tile the lower left. A fifth covers
+              the upper right corner. Two squares tilted by 45 degrees cover the
+              remaining strips along the top and right edges of the dashed target.</desc>
+            <g stroke="#36638d" stroke-width="1.6" fill="#e4eef8">
+              <rect y="20.710678" width="100" height="100"/>
+              <rect x="100" y="20.710678" width="100" height="100"/>
+              <rect y="120.710678" width="100" height="100"/>
+              <rect x="100" y="120.710678" width="100" height="100"/>
+              <rect x="120.710678" width="100" height="100" fill="#b1cde7" fill-opacity=".8"/>
+            </g>
+            <g fill="#d98227" fill-opacity=".26" stroke="#aa5914" stroke-width="1.6">
+              <rect x="-50" y="-50" width="100" height="100" transform="translate(60.355339 10.355339) rotate(45)"/>
+              <rect x="-50" y="-50" width="100" height="100" transform="translate(210.355339 160.355339) rotate(45)"/>
+            </g>
+            <rect width="220.710678" height="220.710678" fill="none" stroke="#20252b" stroke-width="2.5" stroke-dasharray="6 4"/>
+          </svg>
+          <figcaption>
+            Green’s construction covers the dashed square of side 2 + (√2 − 1)/2.
+            The two tilted pieces cover the thin strips that the five blue squares leave exposed.
+          </figcaption>
+        </figure>
+        <p>
+          We proved that <strong>six unit squares cannot cover any square of side
+          greater than 2</strong>, confirming
+          <a href="https://arxiv.org/abs/2601.16535v3">Conjecture 1.1 of Dósa, Lángi, and Tuza</a>.
+          So even the tiniest increase in side length takes us from four pieces to seven.
+        </p>
+      </section>
+
+      <section>
+        <h2>Where the computer enters the proof</h2>
+        <p>
+          Suppose six pieces could cover a larger square. Shrink the entire picture
+          until the target has side 2. Each piece is now slightly smaller than a
+          unit square, so we can enclose it in a unit square tilted relative to the
+          target. It suffices to rule out a cover of the 2 × 2 square in which
+          all six pieces are tilted.
+        </p>
+        <p>
+          Return to the nine marks. Assign each to a piece that covers it.
+          A tilted piece can cover at most two marks, and those two must be neighbors
+          on the grid. Up to symmetry, this leaves eleven patterns.
+          Geometric inequalities rule out nine. For the last two, we derived
+          conditions that any cover would have to satisfy and used the solver Z3
+          to check them in three separate tests.
+        </p>
+        <p>
+          Why does this count as a proof? Trying a million placements could still
+          miss a cover between two samples. In the last test, we split the possible
+          values of five parameters into smaller and smaller intervals. We discarded
+          a whole box of values only when a necessary inequality failed throughout
+          that box. Any actual cover would have survived every round of subdivision.
+          After twelve rounds, no box remained.
+        </p>
+        <p>
+          The lesson for us was to let the agent use a computation as a proof step
+          when it can explain why the check suffices and give readers a way to
+          repeat it. Our paper includes all three inputs to Z3. In each case the
+          solver returns <code>unsat</code>, meaning the conditions cannot all hold at once.
+        </p>
+        <p>
+          Chao Xu and Yajie Zhao,
+          <a href="https://arxiv.org/abs/2612.22711"><em>The largest square covered by six unit squares</em></a>
+          (2026). See Appendices A and B for the checks and their inputs.
+          <a href="https://arxiv.org/pdf/2612.22711">PDF</a> ·
+          <a href="https://arxiv.org/html/2612.22711v1">HTML</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      AI4Math note · <a href="../#ai4math">Back to AI4Math</a>
+    </footer>
+  </div>
+</body>
+</html>
