@@ -154,6 +154,17 @@
       }
     }
   </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']]
+      },
+      chtml: {
+        scale: 0.98
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
   <div class="page">
@@ -183,15 +194,16 @@
       <section>
         <h2>How much can two extra squares cover?</h2>
         <p>
-          Four unit squares tile a 2 × 2 square. Suppose we want to cover a square
-          just a little larger. We can slide the pieces around, let them overlap,
-          and even let them stick out over the edges. How many do we need?
+          Four unit squares tile a \(2 \times 2\) square. How many do we need to cover
+          a square of side \(2+\varepsilon\) for a small \(\varepsilon>0\)?
+          We can slide the pieces around, let them overlap, and even let them
+          stick out over the edges.
         </p>
         <p>
           If the pieces stay parallel to the target, we need nine. Mark the four
           corners, the four side midpoints, and the center. Any two marks are
           more than one unit apart horizontally or vertically, so each piece can
-          cover at most one mark. A 3 × 3 grid of pieces does the job.
+          cover at most one mark. A \(3 \times 3\) grid of pieces does the job.
         </p>
         <p>
           Now let the pieces rotate. Trevor Green showed that seven suffice.
@@ -217,15 +229,16 @@
             <rect width="220.710678" height="220.710678" fill="none" stroke="#20252b" stroke-width="2.5" stroke-dasharray="6 4"/>
           </svg>
           <figcaption>
-            Green’s construction covers the dashed square of side 2 + (√2 − 1)/2.
+            Green’s construction covers the dashed square of side \(2+\frac{\sqrt{2}-1}{2}\).
             The two tilted pieces cover the thin strips that the five blue squares leave exposed.
           </figcaption>
         </figure>
         <p>
-          We proved that <strong>six unit squares cannot cover any square of side
-          greater than 2</strong>, confirming
+          We proved that <strong>six unit squares cannot cover a square of side
+          \(2+\varepsilon\) for any \(\varepsilon>0\)</strong>, confirming
           <a href="https://arxiv.org/abs/2601.16535v3">Conjecture 1.1 of Dósa, Lángi, and Tuza</a>.
-          So even the tiniest increase in side length takes us from four pieces to seven.
+          Together with Green’s construction, this shows that exactly seven unit
+          squares are needed for all sufficiently small \(\varepsilon>0\).
         </p>
       </section>
 
@@ -233,9 +246,9 @@
         <h2>Where the computer enters the proof</h2>
         <p>
           Suppose six pieces could cover a larger square. Shrink the entire picture
-          until the target has side 2. Each piece is now slightly smaller than a
+          until the target has side \(2\). Each piece is now slightly smaller than a
           unit square, so we can enclose it in a unit square tilted relative to the
-          target. It suffices to rule out a cover of the 2 × 2 square in which
+          target. It suffices to rule out a cover of the \(2 \times 2\) square in which
           all six pieces are tilted.
         </p>
         <p>
